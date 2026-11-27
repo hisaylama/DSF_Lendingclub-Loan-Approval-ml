@@ -42,10 +42,6 @@ To get started with this project:
 
 Each notebook is self-contained and includes comments explaining the purpose of each section of code. Follow the notebooks in the order they are listed to replicate the analysis, model development and predictive analysis.
 
-## Acknowledgments
-
-- Thanks to all Elvtr and teams who have invested their efforts in develop this learning program.
-
 **Note**: This code will soon be integrated with a front-end API for an improved user interface. 
 Stay tuned for updates.
 
