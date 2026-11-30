@@ -15,6 +15,8 @@ This repository contains the development of predictive models for the Lending Cl
 - `Model_deployment.ipynb`: Notebook demonstrating the deployment of the predictive model.
 - `Technical_Report.ipynb`: Comprehensive report detailing the methodologies, analyses, results, and conclusions of the predictive modeling process.
 - `baseline_model_2.pkl`: Model used for initial predictions.
+- `app/api.py`, `app/ui.py`: FastAPI scoring service and Streamlit front end.
+- `models/`, `data/`, `requirements.txt`: model copy used by the app, a 300-loan sample, and dependencies.
 - `ds6utility.py`: `Python` function file is used while running `Predictive_model.ipynb` .
 
 ## Project Objective
@@ -42,8 +44,29 @@ To get started with this project:
 
 Each notebook is self-contained and includes comments explaining the purpose of each section of code. Follow the notebooks in the order they are listed to replicate the analysis, model development and predictive analysis.
 
-**Note**: This code will soon be integrated with a front-end API for an improved user interface. 
-Stay tuned for updates.
+## Run the scoring app
 
+The model is served with **FastAPI** (`app/api.py`) and used through a **Streamlit** page (`app/ui.py`). Upload loan applicants, get a probability of default (PD), a risk band, and a chart of the features that drive the model.
 
-   
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+
+uvicorn app.api:app --port 8502      # terminal 1: API
+streamlit run app/ui.py              # terminal 2: UI
+```
+
+Tick **Use the bundled sample** (`data/sample_applicants.csv`, 300 loans) and press **Run predictions**.
+
+| Endpoint | What it does |
+|---|---|
+| `GET /health` | Status and the 11 input features |
+| `GET /feature-importance` | XGBoost importance per feature |
+| `POST /upload_predict/?threshold=0.15` | CSV in; CSV out with `default_probability`, `predicted_default`, `risk_band` |
+
+### Results and limits
+
+- Held-out ROC-AUC is about 0.67 (see `Predictive_model.ipynb`): a baseline that ranks risk better than chance, not a production scorecard.
+- About 13% of loans default, so a 0.5 cut-off flags almost nobody. The app flags at PD >= 0.15 by default (slider in the UI).
+- Risk bands: Low below 15%, Medium 15-30%, High 30% and above.
+- Next steps: probability calibration, SHAP explanations per loan, drift monitoring (PSI), Docker.
