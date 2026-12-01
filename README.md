@@ -58,6 +58,8 @@ streamlit run app/ui.py              # terminal 2: UI
 
 Tick **Use the bundled sample** (`data/sample_applicants.csv`, 300 loans) and press **Run predictions**.
 
+![Loan default scoring app: 300 sample loans scored, average PD 13%, 96 flagged at threshold 0.15, PD histogram and risk bands](images/app.png)
+
 | Endpoint | What it does |
 |---|---|
 | `GET /health` | Status and the 11 input features |
